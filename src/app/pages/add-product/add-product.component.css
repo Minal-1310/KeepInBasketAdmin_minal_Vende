@@ -1,0 +1,110 @@
+.form-label{
+    font-weight: 600;
+    font-size: 14px;
+}
+.form-control ,.form-select{
+    font-size: 13px;
+}
+label.required::after {
+  content: " *";
+  color: red;
+}
+
+
+
+.cred {
+  background-color: var(--primary-color);
+  border:2px solid var(--primary-color);
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100px;
+  font-size: var(--fs-sm);
+  text-align: center;
+  height: 30px;
+}
+.cred1 { 
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100px;
+  height: 30px;
+  font-size: var(--fs-sm);
+  text-align: center;
+  background:transparent;
+  color: var(--primary-color);
+  border:2px solid var(--primary-color);
+}
+
+
+.cred1 {
+  background-color: white;
+  color: grey;
+  border: 2px solid grey;
+}
+.cred1:hover{
+   background-color: grey;
+  color: white;
+}
+.cred:hover{
+background-color: green;
+color: white;
+border: green;
+}
+.btn1{
+  display: flex;
+  gap: 1rem;
+  border: none;
+}
+.image-placeholder {
+        border: 1px dashed #ccc;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 5px;
+        position: relative;
+    }
+    .image-placeholder img {
+        max-width: 100%;
+        max-height: 100%;
+    }
+    .image-placeholder .remove-icon {
+        position: absolute;
+        top: 0;
+        right: 0;
+        color: red;
+        font-size: 0.70rem;
+        cursor: pointer;
+    }
+
+
+    
+
+/* search dd */
+::ng-deep .ng-select.ng-select-single .ng-select-container {
+  width: auto;
+}
+::ng-deep .ng-select .ng-select-container {
+  color: #333;
+  border: 1px solid #dee2e6;
+  min-height: 32px;
+  font-size: 13px;
+}
+::ng-deep .ng-select.ng-select-single .ng-select-container {
+  height: 32px;
+}
+::ng-deep .ng-select .ng-arrow-wrapper .ng-arrow {
+  border-color: #999 rgba(0, 0, 0, 0) rgba(0, 0, 0, 0);
+}
+::ng-deep .ng-select.ng-select-opened > .ng-select-container .ng-arrow {
+  border-color: rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) #999;
+}
+::ng-deep .ng-select .ng-select-container .ng-value-container .ng-input>input {
+  color: #333;
+  font-size: 13px;
+}
+::ng-deep .ng-select.ng-select-single .ng-select-container .ng-value-container .ng-input {
+  top: 5px;
+}
+/* search dd */

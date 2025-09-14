@@ -1,0 +1,357 @@
+.content-container {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.product-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.product-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+.table-responsive {
+  background-color: var(--card-bg);
+  text-align: left;
+
+  /* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); */
+}
+
+.product-table th {
+  font-weight: 600;
+  font-size: 14px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.product-table td {
+  text-align: left;
+  vertical-align: middle;
+  font-size: 13px;
+}
+.product-table .form-check {
+ display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.product-table .btn {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.form-check-input:checked {
+  width: 35px;
+  height: 15px;
+  background-color: var(--primary-color);
+}
+
+
+.header-title-dropdown h5 {
+  font-weight: 600;
+  color: var(--text-color);
+}
+.form-label {
+  font-size: 14px;
+}
+
+.category-dropdown {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background-color: transparent;
+  transition: all 0.2s ease;
+}
+.category-dropdown:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.dropdown-item {
+  color: var(--text-color);
+}
+
+.dropdown-item:hover {
+  background-color: var(--primary-light);
+  color: white;
+}
+/* add category modal */
+.form-label {
+  font-weight: bold;
+}
+.btn-close {
+  width: 0.75rem;
+  height: 0.75rem;
+  background-size: 0.75rem;
+}
+
+.cred {
+  background-color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100px;
+  font-size: var(--fs-sm);
+  text-align: center;
+  height: 30px;
+}
+.cred1 {
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100px;
+  height: 30px;
+  font-size: var(--fs-sm);
+  text-align: center;
+  background: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+.modal-header {
+  padding-bottom: 0.2rem;
+}
+
+.modal-body {
+  margin-top: 0;
+  padding: 1rem 1.5rem;
+}
+
+.cred1 {
+  background-color: white;
+  color: grey;
+  border: 2px solid grey;
+}
+.cred1:hover {
+  background-color: grey;
+  color: white;
+}
+.cred:hover {
+  background-color: green;
+  color: white;
+  border: green;
+}
+.modal-dialog {
+  width: 40%;
+}
+.btn1 {
+  display: flex;
+  gap: 1rem;
+  border: none;
+}
+.required::after {
+  content: " *";
+  color: red;
+}
+.dropdown-item i {
+  display: inline-block;
+  width: 20px; /* or adjust as needed */
+  text-align: center;
+}
+.link {
+  font-size: 12px;
+  color: var(--primary-color);
+}
+
+/* modal css */
+/* Modern Modal Styles */
+.modern-modal {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  border: none;
+  background-color: #ffffff;
+}
+
+/* Modal Header */
+.modal-header {
+  color: black;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  padding: 1rem 1.5rem;
+}
+
+.modal-title {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+/* Close Button */
+
+/* Modal Body */
+.modal-body {
+  padding: rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* Download Button */
+.btn-outline-primary {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+  background-color: green;
+  color: white;
+  border-color: green;
+}
+
+/* Table Styling */
+.table-responsive {
+  overflow: hidden;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table thead {
+  background-color: #f1f5f9;
+  color: #333;
+}
+
+.table thead th {
+  font-weight: 600;
+  padding: 12px 16px;
+}
+
+.table tbody tr td {
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #f9fafb;
+}
+.category-container {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  max-width: 600px;
+  gap: 20px;
+  background-color: #f9f9f9;
+}
+
+.category-image {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.category-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.category-type {
+  font-size: 1rem;
+  color: #555;
+}
+/* .change-price {
+  display: flex;
+  align-items: center;
+} */
+.save-btn {
+  background-color: var(--primary-color);
+  height: 30px;
+  width: 80px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+}
+.save-btn:hover {
+  background-color: var(--primary-dark);
+}
+.download-btn {
+  background-color: white;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  border-radius: 6px;
+  padding: 2px;
+}
+.download-btn:hover {
+  background-color: var(--primary-dark);
+  color: white;
+  border: 2px solid var(--primary-dark);
+}
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .modern-modal {
+    width: 95% !important;
+  }
+
+  .modal-body h6 {
+    font-size: 1rem;
+  }
+
+  .btn-outline-primary {
+    padding: 0.4rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+.modal-body {
+  padding: 1rem 1.5rem;
+}
+
+.historytable {
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  padding: 0;
+  margin: 0;
+}
+
+.history-table {
+  margin: 0;
+}
+
+.history-table th,
+.history-table td {
+  padding: 0.75rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* add product collapse */
+.add-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100px;
+  font-size: 0.95em;
+  height: 36px;
+  padding: 4px 12px;
+}
+
+.form-section .form-control {
+  font-size: 0.85rem;
+  height: 36px;
+  padding: 0.375rem 0.75rem;
+}
+.form-select {
+  font-size: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .product-header {
+    flex-direction: row;
+    align-items: center;
+  }
+}

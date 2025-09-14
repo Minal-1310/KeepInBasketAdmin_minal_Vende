@@ -1,0 +1,17 @@
+<div class="admin-layout">
+  <app-header
+    (sidebarToggle)="toggleSidebar()"
+    [isCollapsed]="sidebarCollapsed"
+  ></app-header>
+
+  <app-sidebar
+    (sidebarToggle)="toggleSidebar()"
+    [isCollapsed]="sidebarCollapsed"
+  ></app-sidebar>
+
+  <main class="admin-content" [class.sidebar-collapsed]="sidebarCollapsed">
+    <div class="container-fluid p-4">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

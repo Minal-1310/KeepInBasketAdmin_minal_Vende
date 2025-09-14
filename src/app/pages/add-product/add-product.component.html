@@ -1,0 +1,125 @@
+<!-- Add Product Page Section -->
+  <h4 *ngIf="!isedit" class="add-category mb-0">Add Product</h4>
+  <h4 *ngIf="isedit"  class="add-category mb-0">Edit Product</h4>
+<div class="container mt-3 bg-white p-3 pt-0 shadow-sm rounded">
+  
+    <div class="d-flex justify-content-between align-items-center mb-4">
+     
+    </div>
+
+    <form class="form-section" [formGroup]="add_Product" (ngSubmit)="onSubmit()">
+      
+       <div class="form-section">
+
+           <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Product Name: <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" placeholder="Enter name" formControlName="name">
+                      <div *ngIf="name.invalid && (name.dirty || name.touched)" class="text-danger">
+            <small *ngIf="name.errors?.['required']">Please Provide Product Name.</small>
+    </div>
+              </div>
+                
+           <!-- Product Category Dropdown -->
+<div class="col-md-4">
+          <label class="form-label required">Product Category:</label>
+          <ng-select formControlName="category" [clearable]="false" [multiple]="false">
+            @for(cat of categories; track cat.cat_id){
+              <ng-option [value]="cat.cat_id">
+                <span>{{cat.category_name}}</span>
+              </ng-option>
+            }
+          </ng-select>
+            <div *ngIf="add_Product.get('category')?.invalid && (add_Product.get('category')?.touched || add_Product.get('category')?.dirty )" class="text-danger">
+            <small>Please select a product category.</small>
+            </div>
+        </div>
+
+ <!-- product country -->
+        <div class="col-md-4">
+          <label class="form-label required">Product Country:</label>
+          <ng-select formControlName="countryId" [clearable]="false" [multiple]="false" >
+            @for(country of countries; track country.id){
+              <ng-option [value]="country.id">
+                <span>{{country.country_name}}</span>
+              </ng-option>
+            }
+          </ng-select>
+            <div *ngIf="add_Product.get('countryId')?.invalid && (add_Product.get('countryId')?.touched || add_Product.get('countryId')?.dirty )" class="text-danger">
+            <small>Please select a country.</small>
+            </div>
+        </div>
+
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Product Thumbnail: <span class="text-danger">*</span></label>
+                <input type="file" class="form-control" accept="image/*" (change)="onThumbnailFileSelect($event)" [class.is-invalid]="thumbnail_product_image.invalid && (thumbnail_product_image.dirty || thumbnail_product_image.touched)"/>
+                <div *ngIf="thumbnail_product_image.invalid && (thumbnail_product_image.dirty || thumbnail_product_image.touched)" class="text-danger">
+                <div *ngIf="thumbnail_product_image.errors?.['dimension']" class="text-danger">
+                </div>
+                    <small *ngIf="thumbnail_product_image.errors?.['required']">Thumbnail image is required.</small>                
+ 
+                <small>Please select a thumbnail image.</small>
+                </div>
+                <div class="image-placeholder mt-2"  *ngIf="thumbnailProductImagePreview">
+                    <img [src]="thumbnailProductImagePreview[0]" alt="thumbnail product image"/>
+                    <span class="remove-icon" (click)="removeThumbnailImage()"><i class="fa-solid fa-trash"></i></span>
+                </div>
+                
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Upload Product Images: <span class="text-danger">*</span></label>
+                <input type="file" class="form-control" multiple accept="image/*" (change)="onProductImagesSelect($event)" [class.is-invalid]="product_images.invalid && (product_images.dirty || product_images.touched)"/>
+                 <div *ngIf="product_images.invalid && (product_images.dirty || product_images.touched)" class="text-danger">
+                    <small>Please upload at least one product image.</small>
+                    </div>
+                    <div class="d-flex mt-2 flex-wrap">
+                    <div class="image-placeholder" *ngFor=" let img of productImagesPreview; let i = index">
+                        <img [src]="img || '\assets\no-image.png'" class="thumbnail-preview"  width="60" 
+      height="60" alt="Product Image"/>
+                        <span class="remove-icon" (click)="removeProductImage(i)"><i class="fa-solid fa-trash"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Minimum Order Quantity:</label>
+                    <input type="number" class="form-control" placeholder="Min order" formControlName="minimum_order_place">
+                    <div *ngIf="minimum_order_place?.invalid && (minimum_order_place.dirty || minimum_order_place.touched)" class="text-danger">
+                    <small *ngIf="minimum_order_place.errors?.['required']">Product price is required.</small>
+                    <small *ngIf="minimum_order_place?.errors?.['min']">Minimum order Quantity must be at least 1.</small>
+                </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Maximum Order Quantity:</label>
+                    <input type="number" class="form-control" placeholder="Max order" formControlName="maximum_order_place">
+                   <div *ngIf="maximum_order_place?.invalid && (maximum_order_place.dirty || maximum_order_place.touched)" class="text-danger">
+                <small *ngIf="maximum_order_place.errors?.['required']">Product price is required.</small>
+                <small *ngIf="maximum_order_place?.errors?.['max']">Maximum order quantity cannot more than 10.</small>
+                </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Product Price: <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" placeholder="$0.00" formControlName="price">
+                    <div *ngIf="price?.invalid && (price.dirty || price.touched)" class="text-danger">
+                <small *ngIf="price.errors?.['required']">Product price is required.</small>
+                </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Product Description:</label>
+                <textarea class="form-control" rows="3" placeholder="Enter description" formControlName="description"></textarea>
+            </div>
+      <!-- Buttons -->
+      <div class="btn1 d-flex justify-content-end gap-2">
+        <button class="cred1 mb-0" type="button">Cancel</button>
+        <button class="cred mb-0 " type="submit">Submit</button>
+      </div>
+
+  
+</div>
+</form>

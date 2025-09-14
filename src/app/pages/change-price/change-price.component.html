@@ -1,0 +1,129 @@
+<div>
+      <h5 class="mb-2 container">Chanage Price</h5>
+    </div> 
+<div class="collapse mt-1 mb-3" id="importCollapse">
+    <div class="card card-body border rounded shadow-sm">
+      <h6 class="mb-3">Upload Categories</h6>
+      <div class="mb-3">
+       <input  #fileInput type="file" class="form-control form-control-sm" (change)="selectExcelFile($event)" accept=".csv, .xlsx, .xls">
+      </div>
+      <a class="link" (click)="downloadCSV()">Download Sample Sheet</a>
+      <div class="btn1 d-flex justify-content-end">
+        <button class="cred1" data-bs-toggle="collapse" data-bs-target="#importCollapse">Cancel</button>
+        <button class="cred" (click)="importProductExcel(fileInput)">Save</button>
+      </div>
+    </div>
+  </div> 
+<div class="content-container py-3">
+  <!-- Header -->
+  <div class="product-header mb-3 d-flex justify-content-between flex-wrap gap-2 align-items-end">
+
+    <!-- Left Section: Title + Category Dropdown -->
+    <div class="d-flex flex-wrap gap-3 align-items-center ">
+        <ng-select style="width: 150px;" [(ngModel)]="categoryId"  placeholder="Select Category" [clearable]="false" [multiple]="false" (change)="filterProductList()">
+        @for(cat of categories; track cat.cat_id){
+          <ng-option [value]="cat.cat_id">
+            <span>{{cat.category_name}}</span>
+          </ng-option>
+        }
+      </ng-select>
+      <ng-select style="width: 150px;" [(ngModel)]="countryId"    placeholder="Select Country" [clearable]="false" [multiple]="false" (change)="filterProductList()">
+        @for(country of countries; track country.id){
+          <ng-option [value]="country.id">
+            <span>{{country.country_name}}</span>
+          </ng-option>
+        }
+      </ng-select>
+    </div>
+
+    <!-- Right Section: Buttons Group -->
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <!-- Import File Button -->
+      <button class="import-btn btn-sm"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#importCollapse"
+              aria-expanded="false"
+              aria-controls="importCollapse">
+        <i class="fa-solid fa-download"></i> Import File
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+ <div class="table-responsive">
+    <div class="d-flex justify-content-end gap-2 align-items-center mb-2">
+      Search:<input type="text" [(ngModel)]="searchVal" (ngModelChange)="getproductPriceList(categoryId, countryId, 1, searchVal)">
+    </div>
+  <table class="table table-striped ChangePrice-table">
+    <thead>
+      <tr>
+        <th>Sr.No.</th>
+        <th>Product Name</th>
+        <th>Product Category</th>
+        <th>Country</th> 
+        <th>Last Updated</th>
+        <th>Previous Price</th>
+        <th>Current Price</th>
+        <th>Action</th> 
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of CHANGE_PRICELIST; let i = index">
+        <td>{{i+1}}</td>
+        <td><img [src]="product.product_image" alt="Product Img" class="rounded me-2" style="width: 35px; height: 35px; object-fit: cover;">
+          <span>{{product.product_name}}</span></td>
+        <td>{{product.category_name}}</td>
+        <td><img [src]="product.country_flag" width="25" alt="Country Flag" class="me-2">
+        <span>{{product.country_name}}</span></td>
+        <td>{{product.price_update_date}}</td>
+        <td>{{product.previous_price == "0"? "--": "$"+product.previous_price}} </td>
+        <td>
+         <input type="text" [value]="product.current_price" [(ngModel)]="product.current_price" maxlength="7" class="form-control w-50 d-inline-block"/>
+        </td>
+        <td>
+          <button
+            class="btn btn-sm btn-outline-success"
+            data-bs-toggle="tooltip"
+            data-bs-placement="top"
+            title="Save"
+            (click)="updatePrice(product)"
+          >
+            <i class="fas fa-save"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+     <!-- pagination -->
+         <div class="">
+          <div class="t-footer">
+            <div class="foot-left-content">
+              <p>Showing {{from}} to {{to}} of {{ totalItems }} records</p>
+            </div>
+            <div class="foot-right-content">
+              <div class="pagination gap-2">
+                <div class="pagi-dirction2" (click)="changePage('prev')">
+                  <img src="/assets/icons/left-chevron.svg" class="direct-img" [class.disabled]="pageNumber === 1">
+                </div>
+
+                @for(page of visiblePages; track $index){
+                  <div class="page-number" (click)="page !== -1 ? goToPage(page) : null">
+                    @if(page !== -1){
+                      <p [class.active]="page === pageNumber">{{ page }}</p>
+                    }
+                    @else {...}
+                  </div>
+                }          
+
+                <div class="pagi-dirction3" (click)="changePage('next')">
+                  <img src="/assets/icons/right-chevron.svg" class="direct-img" [class.disabled]="pageNumber === totalPages">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- pagination -->
+</div>
+
+</div>

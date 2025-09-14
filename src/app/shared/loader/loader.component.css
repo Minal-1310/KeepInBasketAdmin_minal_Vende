@@ -1,0 +1,124 @@
+.loader-bg {
+  position: fixed;
+  height: 100vh;
+  width: 100vw;
+  background-color: #fff;
+  opacity: 0.8;
+  z-index: 2222;
+}
+.loader-bg.hide {
+  display: none;
+}
+.loader-container span {
+  /* color: #ec6608; */
+  color: #1aab3e;
+  font-size: 20px;
+  font-family: sans-serif;
+  position: relative;
+  font-weight: bold;
+  display: block;
+  -o-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  left: 50%;
+  bottom: -120px;
+}
+ 
+.loader-container {
+  position: fixed;
+  width: 100px;
+  height: 100px;
+  -o-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 50%;
+  z-index: 2222;
+}
+ 
+.loader-container #one {
+  width: 0px;
+  height: 0px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  -o-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  animation: one 2s infinite;
+  -o-animation: one 2s infinite;
+  -webkit-animation: one 2s infinite;
+  -ms-animation: one 2s infinite;
+  -moz-animation: one 2s infinite;
+  animation-delay: 0s;
+  animation-timing-function: ease-in-out;
+  /* background-color: #ec6608; */
+  background-color: #1aab3e;
+}
+ 
+.loader-container #two {
+  width: 0px;
+  height: 0px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  -o-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  animation: two 2s infinite;
+  -o-animation: two 2s infinite;
+  -moz-animation: two 2s infinite;
+  -webkit-animation: two 2s infinite;
+  -ms-animation: two 2s infinite;
+  animation-delay: 0s;
+  animation-timing-function: ease-in-out;
+  /* background-color: #ec6608; */
+  background-color: #1aab3e;
+}
+ 
+@keyframes one {
+  0% {
+    width: 0px;
+    height: 0px;
+    opacity: 1;
+  }
+ 
+  100% {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+}
+ 
+@keyframes two {
+  0% {
+    width: 0px;
+    height: 0px;
+    opacity: 1;
+  }
+ 
+  50% {
+    width: 0px;
+    height: 0px;
+    opacity: 1;
+  }
+ 
+  100% {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+}
+ 
+/* page loader */
+ 

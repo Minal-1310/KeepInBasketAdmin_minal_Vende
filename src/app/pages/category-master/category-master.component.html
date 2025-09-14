@@ -1,0 +1,251 @@
+ <!-- Import Collapse Section -->
+   <div>
+      <h5 class="mb-2 container">Category Master</h5>
+    </div>
+  <div class="collapse mt-1 mb-3" id="importCollapse">
+    <div class="card card-body border rounded shadow-sm">
+       <button type="button" class="btn-close position-absolute top-0 end-0 m-2"
+        style="transform: scale(0.9);"
+        data-bs-toggle="collapse" data-bs-target="#importCollapse"
+        aria-label="Close"></button>
+
+      <h6 class="mb-3">Upload Categories</h6>
+      <div class="mb-3">
+        <input #fileInput type="file" id="categoryFiles" class="form-control form-control-sm" (change)="selectExcelFile($event)" accept=".csv, .xlsx, .xls">
+      </div>
+      <a class="link" href="/assets/docs/ImportCategoryListFormat.xlsx">Download Sample Sheet</a>
+      <div class="btn1 d-flex justify-content-end">
+        <button class="cred1" data-bs-toggle="collapse" data-bs-target="#importCollapse">Cancel</button>
+        <button class="cred" (click)="importCategoryExcel(fileInput)">Save</button>
+      </div>
+    </div>
+  </div>
+<div class="content-container py-3">
+  <!-- Category Master Header -->
+  <div class="d-flex justify-content-end flex-wrap gap-2 align-items-end mb-3">
+    <!-- Left Section: Title -->
+   
+    
+
+    <!-- Right Section: Button Group -->
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <!-- Import File Button -->
+      <button class="import-btn btn-sm"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#importCollapse"
+              aria-expanded="false"
+              aria-controls="importCollapse">
+        <i class="fa-solid fa-download"></i> Import File
+      </button>
+
+      <!-- Export File -->
+      <button class="import-btn btn-sm"type="button" (click)="onExportCategory()">
+        <i class="fa-solid fa-cloud-arrow-up  export pe-1"></i> Export File
+      </button>
+      
+
+      <!-- Add Category -->
+      <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#priceHistoryModal">
+        <i class="fa-solid fa-plus"></i> Add Category
+      </button>
+    </div>
+  </div>
+
+ 
+
+  <!-- Category Table -->
+  <div class="table-responsive mt-3">
+     <div class="d-flex justify-content-end gap-2 align-items-center mb-2">
+      Search:<input type="text"  [(ngModel)]="searchVal" (ngModelChange)="getCategory( 1, 1,searchVal, true)" class="form-control form-control-sm w-25" placeholder="Search Category">
+    </div>
+    <table class="table table-striped category-table">
+      <thead class="table-light">
+        <tr>
+          <th>Sr.No.</th>
+          <th>Category Name</th>
+          <th>Category Description</th>
+          <th>No of Products</th>
+          <th>Visibility</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let category of CATEGORY_LIST; let i = index">
+          <td>{{i+1}}</td>
+          <td>{{category.category_name  }}</td>
+          <td>{{category.description}}</td>
+          <td>{{category.no_of_products}}</td>
+          <td>
+                <div  let i= "index" class="form-check form-switch">
+              <input class="form-check-input" type="checkbox"  [(ngModel)]="category.isChecked"(change)="onToggleTemp(category)"
+      data-bs-toggle="modal" data-bs-target="#activityCategoryModel" >
+            </div>
+          </td>
+          
+          <td>
+            <button class="btn btn-sm btn-outline-secondary me-2" (click)="getCategoryDetails(category.cat_id)" data-bs-toggle="modal" data-bs-target="#editCategoryModel" title="Edit">
+              <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger" (click)="openDeleteModal(category.cat_id)" data-bs-toggle="modal" data-bs-target="#deleteCategoryModel" title="Delete">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+        <!-- Repeat <tr> for additional categories -->
+      </tbody>
+    </table>
+     <!-- pagination -->
+    <div class="">
+      <div class="t-footer">
+        <div class="foot-left-content">
+          <p>Showing {{from}} to {{to}} of {{ totalItems }} records</p>
+        </div>
+        <div class="foot-right-content">
+          <div class="pagination gap-2">
+            <div class="pagi-dirction2" (click)="changePage('prev')">
+              <img src="/assets/icons/left-chevron.svg" class="direct-img" [class.disabled]="pageNumber === 1">
+            </div>
+
+            @for(page of visiblePages; track $index){
+              <div class="page-number" (click)="page !== -1 ? goToPage(page) : null">
+                @if(page !== -1){
+                  <p [class.active]="page === pageNumber">{{ page }}</p>
+                }
+                @else {...}
+              </div>
+            }          
+
+            <div class="pagi-dirction3" (click)="changePage('next')">
+              <img src="/assets/icons/right-chevron.svg" class="direct-img" [class.disabled]="pageNumber === totalPages">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- pagination --> 
+  </div>
+
+  <!-- Add Category Modal -->
+  <div class="modal fade" id="priceHistoryModal" tabindex="-1" aria-labelledby="priceHistoryLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content modern-modal">
+        <div class="modal-header border-0">
+          <h4 class="add-category mb-0">Add Category</h4>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="add_category" (ngSubmit)="addCategory()">
+            <div class="row">
+              <!-- Category Name -->
+              <div class="w-100 mb-2">
+                <label class="form-label fw-bold mb-2">Category Name:</label>
+                <input type="text" formControlName="cat_name" id="cat_name" class="form-control" placeholder="Enter Category Name">
+                <div *ngIf="cat_name.invalid && (cat_name.dirty || cat_name.touched)" class="text-danger" >
+                <small *ngIf="cat_name.errors?.['required']">Please Provide Category Name</small>
+                </div>
+              </div>
+
+              <!-- Category Description -->
+              <div class="w-100 mb-2">
+                <label for="categoryDescription"  class="form-label fw-bold mb-2">Category Description:</label>
+                <textarea class="form-control" formControlName="description" id="categoryDescription" placeholder="Enter Category Description" rows="3"></textarea>
+                <div *ngIf="description.invalid && (description.dirty || description.touched)" class="text-danger">
+                <small *ngIf="description.errors?.['required']">Please Provide Category description</small>
+                </div>
+              </div>
+
+              <!-- Buttons -->
+              <div class="btn1 d-flex justify-content-end mt-2 mb-2">
+                <button class="cred1" type="button" data-bs-dismiss="modal">Cancel</button>
+                <button class="cred" type="submit">Submit</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- edit Category Model -->
+    <div class="modal fade" id="editCategoryModel" tabindex="-1" aria-labelledby="editCategoryModel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content modern-modal">
+        <div class="modal-header border-0">
+          <h4 class="add-category mb-0">Edit Category</h4>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="add_category" (ngSubmit)="updateCategoryDetails()">
+            <div class="row">
+              <!-- Category Name -->
+              <div class="w-100 mb-2">
+                <label class="form-label fw-bold mb-2">Category Name:</label>
+                <input type="text" class="form-control" formControlName="cat_name" placeholder="Enter Category Name">
+                <div *ngIf="cat_name.invalid && (cat_name.dirty || cat_name.touched)" class="text-danger" >
+                <small *ngIf="cat_name.errors?.['required']">Please Provide Category Name</small>
+                </div>
+              </div>
+
+              <!-- Category Description -->
+              <div class="w-100 mb-2">
+                <label for="categoryDescription" class="form-label fw-bold mb-2">Category Description:</label>
+                <textarea class="form-control" id="categoryDescription" formControlName="description"  placeholder="Enter Category Description" rows="3" required></textarea>
+                <div *ngIf="description.invalid && (description.dirty || description.touched)" class="text-danger">
+                <small *ngIf="description.errors?.['required']">Please Provide Category description</small>
+                </div>
+              </div>
+
+              <!-- Buttons -->
+              <div class="btn1 d-flex justify-content-end mt-2 mb-2">
+                <button class="cred1" type="button" data-bs-dismiss="modal">Cancel</button>
+                <button class="cred" type="submit" data-bs-dismiss="modal">Submit</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- delete Modal -->
+   <div class="modal fade" id="deleteCategoryModel" tabindex="-1" aria-labelledby="deleteCategoryModel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content modern-modal">
+        <div class="modal-header border-0">
+          <h5 class="add-category mb-0">Delete Category</h5>
+          <button type="button" class="btn-close"  (click)="resetDeleteModal()" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+       <p>Are You Sure you want to delete this Category? </p>
+              <!-- Buttons -->
+              <div class="btn1 d-flex justify-content-end mt-2 mb-2">
+                <button class="cred1" type="button" (click)="resetDeleteModal()" data-bs-dismiss="modal">Cancel</button>
+                <button class="cred" type="submit" (click)="confirmDeleteCategory()" data-bs-dismiss="modal">Delete</button>
+              </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <!-- Activation Status model -->
+  <div class="modal fade" id="activityCategoryModel" tabindex="-1" aria-labelledby="activityCategoryModel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content modern-modal">
+        <div class="modal-header border-0">
+          <h5 class="add-category mb-0">Delete Category</h5>
+          <button type="button" class="btn-close"  (click)="onCancelVisibilityChange()" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+       <p>Are you sure you want to update Category Visibility? </p>
+            
+              <!-- Buttons -->
+              <div class="btn1 d-flex justify-content-end mt-2 mb-2">
+                <button class="cred1" type="button" (click)="onCancelVisibilityChange()" data-bs-dismiss="modal">Cancel</button>
+                <button class="cred" type="button" (click)="onConfirmVisibilityChange()" data-bs-dismiss="modal">Update</button>
+              </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+

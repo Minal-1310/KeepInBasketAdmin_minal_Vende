@@ -1,0 +1,24 @@
+.admin-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-content {
+  margin-left: 250px;
+  margin-top: 64px;
+  min-height: calc(100vh - 64px);
+  transition: all 0.3s ease;
+  background-color: var(--bg-color);
+}
+
+.admin-content.sidebar-collapsed {
+  margin-left: 0;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .admin-content {
+    margin-left: 0;
+  }
+}

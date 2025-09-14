@@ -1,0 +1,45 @@
+<header class="admin-header shadow-sm" [class.collapsed]="isCollapsed">
+  <div
+    class="container-fluid d-flex justify-content-between align-items-center"
+  >
+    <div>
+      <button
+        class="btn btn-icon sidebar-toggle me-2"
+        type="button"
+        (click)="toggleSidebar()"
+        aria-label="Toggle Sidebar"
+      >
+        <fa-icon [icon]="icons.hamburger"></fa-icon>
+      </button>
+    </div>
+
+    <div class="d-flex align-items-center">
+      <div class="dropdown">
+        <button
+          class="btn dropdown-toggle profile-toggle"
+          type="button"
+          id="profileDropdown"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          <fa-icon [icon]="icons.user"></fa-icon>
+          <span class="ms-2 d-none d-md-inline">{{ userName }}</span>
+        </button>
+        <ul
+          class="dropdown-menu dropdown-menu-end"
+          aria-labelledby="profileDropdown"
+        >
+          <li>
+            <a class="dropdown-item" routerLink="/admin/profile">Profile</a>
+          </li>
+          <li>
+            <a class="dropdown-item" routerLink="/admin/settings">Settings</a>
+          </li>
+          <li>
+            <button class="dropdown-item" (click)="logout()">Logout</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>

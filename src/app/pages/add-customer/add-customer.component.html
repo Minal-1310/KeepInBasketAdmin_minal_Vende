@@ -1,0 +1,222 @@
+<div class="container py-4 shadow-sm rounded p-3">
+
+  <!-- Page Title -->
+  <h4 *ngIf="!isedit" class="add-category mb-0">Add Customer</h4>
+  <h4 *ngIf="isedit" class="add-category mb-0">Edit Customer</h4>
+
+  <form class="small-form fw-bold" [formGroup]="add_customer" (ngSubmit)="addCustomer()">
+
+    <!-- First Name + Last Name + Email -->
+    <div class="row">
+      <div class="col-md-4 mb-2">
+        <label for="firstName" class="form-label">First Name: <span class="required">*</span></label>
+        <input type="text" id="firstName" formControlName="first_name" class="form-control" maxlength="50">
+        <div *ngIf="first_name.invalid && (first_name.dirty || first_name.touched)" class="text-danger">
+          <small *ngIf="first_name.errors?.['required']">Please Provide First Name.</small>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-2">
+        <label for="lastName" class="form-label">Last Name: <span class="required">*</span></label>
+        <input type="text" id="lastName" formControlName="last_name" class="form-control" maxlength="50">
+        <div *ngIf="last_name.invalid && (last_name.dirty || last_name.touched)" class="text-danger">
+          <small *ngIf="last_name.errors?.['required']">Please Provide Last Name.</small>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-2">
+        <label for="email" class="form-label">Email Address: <span class="required">*</span></label>
+        <input type="email" id="email" formControlName="email" class="form-control">
+        <div *ngIf="email.invalid && (email.dirty || email.touched)" class="text-danger">
+          <small *ngIf="email.errors?.['required']">Please Provide Email.</small>
+          <small *ngIf="email.errors?.['pattern']">Please Provide Valid Email.</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone + Whatsapp + Profile -->
+    <div class="row">
+      <div class="col-md-4 mb-2">
+        <label for="phone" class="form-label">Phone Number: <span class="required">*</span></label>
+        <div class="input-group">
+          <span class="input-group-text py-1 px-2">+91</span>
+          <input type="tel" id="phone" formControlName="contact_number" class="form-control" maxlength="10">
+        </div>
+        <div *ngIf="contact_number.invalid && (contact_number.dirty || contact_number.touched)" class="text-danger">
+          <small *ngIf="contact_number.errors?.['required']">Please Provide Phone Number.</small>
+          <small *ngIf="contact_number.errors?.['pattern']">Phone Number must be 10 digits.</small>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-2">
+        <label class="form-label">Whatsapp No: <span class="required">*</span></label>
+        <div class="input-group">
+          <span class="input-group-text py-1 px-2">+91</span>
+          <input type="tel" formControlName="whatsapp_number" class="form-control" maxlength="10">
+        </div>
+        <small class="text-danger" *ngIf="whatsapp_number.errors?.['pattern']">Whatsapp No must be 10 digits.</small>
+      </div>
+
+      <div class="col-md-4">
+        <label for="profile" class="form-label mt-2">Profile: <span class="required">*</span></label>
+        <div class="productPreview d-flex gap-3">
+          <div class="input-group">
+            <input type="file" formControlName="profile" class="form-control" (change)="onProfileSelected($event)"  accept=".jpg, .jpeg, .png">
+          </div>
+          <div class="thumbnail-wrapper">
+            <div class="thumbnail-previews">
+              <img  [src]="profilePreviewUrl || placeholderImg"  alt="Profile Preview" class="img-thumbnail" >
+              <div *ngIf="imagePreview" class="trash-icon" (click)="removeProfile()">
+                <i class="fa-solid fa-trash"></i>
+              </div>
+               
+            </div>
+          </div>
+        </div>
+        <div *ngIf="profile.invalid && (profile.dirty || profile.touched)" class="text-danger">
+          <small *ngIf="profile.errors?.['required']">Please Provide Profile.</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Password + Confirm Password -->
+    <div class="row">
+      <div class="col-md-4 mb-2 position-relative">
+        <label for="password" class="form-label">Password: <span class="required">*</span></label>
+         <input [type]="passwordVisible ? 'text' : 'password'" id="confirmPassword" formControlName="password" class="form-control pe-5"/>
+        <img class="toggle-password-icon" [src]="passwordVisible ?  'assets/icons/eye.svg' :'assets/icons/eye-slash.svg'" alt="Toggle Password"(click)="togglePasswordVisibility('Password')"/>  
+        <div *ngIf="password.invalid && (password.dirty || password.touched)" class="text-danger">
+          <small *ngIf="password.errors?.['required']">Please Provide Password.</small>
+          <small *ngIf="password.errors?.['pattern']">Password must be 8+ characters with number, uppercase, lowercase, and special character.</small>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-2  position-relative">
+        <label for="confirmPassword" class="form-label">Confirm Password: <span class="required">*</span></label>
+        <input [type]="confirmPasswordVisible  ? 'text' : 'password'" id="confirmPassword" formControlName="confirmPassword" class="form-control pe-5"/>
+        <img class="toggle-password-icon" [src]="confirmPasswordVisible  ?  'assets/icons/eye.svg': 'assets/icons/eye-slash.svg'" alt="Toggle Password"(click)="togglePasswordVisibility('ConfirmPassword')"/>  
+        <div *ngIf="confirmPassword.invalid && (confirmPassword.dirty || confirmPassword.touched)" class="text-danger">
+          <small *ngIf="confirmPassword.errors?.['required']">Please Provide Confirm Password.</small>
+          <small *ngIf="confirmPassword.errors?.['mismatch']">Passwords do not match.</small>
+        </div>
+      </div>
+        <div  *ngIf="!isedit" class="col-md-4 mb-2">
+          <label for="zipcode" class="form-label">Zip Code: <span class="required">*</span></label>
+          <input type="text" id="zipcode" formControlName="zipcode" class="form-control" maxlength="6">
+        </div>
+      </div>
+
+    <div *ngIf="!isedit">
+      <div class="row">
+       
+        <div class="col-md-4 mb-2">
+          <label for="city" class="form-label">City: <span class="required">*</span></label>
+          <input type="text" id="city" formControlName="city" class="form-control">
+        </div>
+        <div class="col-md-4 mb-2">
+          <label for="state" class="form-label">State: <span class="required">*</span></label>
+          <input type="text" id="state" formControlName="state" class="form-control">
+        </div>
+        <div class="col-md-4 mb-2">
+          <label for="country" class="form-label">Country: <span class="required">*</span></label>
+          <input type="text" id="country" formControlName="country" class="form-control">
+        </div>
+      </div>
+ </div>
+      <div class="mb-2" >
+        <label for="address" class="form-label">Address: <span class="required">*</span></label>
+        <div class="address-section position-relative">
+        <textarea id="address" formControlName="address" class="form-control" rows="5" >
+        </textarea>
+        <div *ngFor="let addr of CUSTOMER_DETAILS?.addresses" class="d-flex gap-2 address-actions">
+              <i class="fa-solid fa-pen-to-square text-muted"  (click)="openAddressModal(true, CUSTOMER_DETAILS?.addresses?.[0])"
+               data-bs-toggle="modal" data-bs-target="#addAddressModal"></i>
+              <i class="fa-solid fa-trash-can text-danger" data-bs-toggle="modal"
+                data-bs-target="#deleteConfirmModal"></i>
+            </div>
+            </div>
+      </div>
+   
+
+    <!-- Add New Address Button (Edit Mode) -->
+    <div  class="mb-3">
+        <button class="addAddress-btn mt-4"   (click)="openAddressModal(false)" data-bs-toggle="modal" data-bs-target="#addAddressModal">+ Add new
+          Address</button>
+    </div>
+    
+
+    <!-- Buttons -->
+    <div class="d-flex justify-content-end gap-2 mt-3">
+      <button *ngIf="!isedit" type="reset" class="btn btn-outline-secondary">Cancel</button>
+      <button *ngIf="!isedit" type="submit" class="btn btn-primary">Submit</button>
+      <button *ngIf="isedit" class="addAddress-btn mt-4" (click)="updateCustomerDetails()" >update Details</button>
+    </div>
+  </form>
+</div>
+
+<!-- Add new Address modal -->
+<div class="modal fade" id="addAddressModal" tabindex="-1" aria-labelledby="editCustomerModalLabel" aria-hidden="true" >
+  <div class="modal-dialog modal-dialog-centered w-75">
+    <div class="modal-content">
+      <form [formGroup]="add_address_form" (ngSubmit)="addCustomerAddress()">
+
+      <!-- Modal Header -->
+      <div class="modal-header border-0 pb-1">
+        <h5 class="modal-title fw-bold" id="addAddressModalLabel">Add New Address</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <div class="row">
+        <div class="col-6 mb-2">
+          <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+          <input type="text" id="name" class="form-control" formControlName="full_name" />
+        </div>
+        <div class="col-6 mb-2">
+          <label class="form-label me-3">Mobile No: <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text py-1 px-2">+91</span>
+            <input type="tel" class="form-control" maxlength="10" placeholder="Mobile No" formControlName="mobile_number" />
+          </div>
+        </div>
+        <div class="col-6">
+            <label for="zipcode" class="form-label">Zipcode <span class="text-danger">*</span></label>
+            <input type="text" id="zipcode" maxlength="6" class="form-control" formControlName="zip_code" />
+          </div>
+        <!-- <div class="row mb-2"> -->
+          <div class="col-6">
+            <label for="city" class="form-label">City <span class="text-danger">*</span></label>
+            <input type="text" id="city" class="form-control"  formControlName="city"/>
+          </div>
+          <div class="col-6 mb-2">
+            <label for="State" class="form-label">State: <span class="text-danger">*</span></label>
+            <input type="text" id="state"  class="form-control" formControlName="state" />
+          </div>
+
+          <div class="col-6 mb-2">
+            <label for="Country" class="form-label">Country: <span class="text-danger">*</span></label>
+            <input type="text" id="Country" class="form-control" formControlName="country" />
+          </div>
+
+          <div class="col-12 mb-2">
+            <label for="Address" class="form-label">Address:<span class="text-danger">*</span> (House No, Street, Area)</label>
+            <input type="text" id="Address" class="form-control" formControlName="address" />
+          </div>
+
+        <!-- </div> -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer border-0">
+        <button type="button" class="cred1" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="cred">Save</button>
+      </div>
+      
+      </div>
+      </form>
+</div>
+</div>
+    
+  </div>
+ 

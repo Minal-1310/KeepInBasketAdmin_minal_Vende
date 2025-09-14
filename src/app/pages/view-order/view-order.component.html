@@ -1,0 +1,100 @@
+<div class="container mt-2 bg-white p-3 shadow-sm rounded">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Order ID : <strong>{{ OREDER_DETAILS?.order_ref_id }}</strong></h4>
+    
+  </div>
+ <form [formGroup]="orderForm">
+  <div class="row">
+    <div class="col-md-4">
+      <p><strong>Name:</strong> {{ OREDER_DETAILS?.customer_name }} ({{OREDER_DETAILS?.whatsapp_number }})</p>
+      <p><strong>Email ID:</strong> {{ OREDER_DETAILS?.email }} </p>
+    </div>
+         
+    <div class="col-md-4">
+      <p><strong>Preferred Delivery Date:</strong> {{ OREDER_DETAILS?.perferred_delivery_date }}</p>
+
+      <div class="d-flex align-items-center mb-2">
+      @if(utilityservice.isFilled(OREDER_DETAILS?.payment_mode)|| isUpdate){
+              <strong class="label-text">Payment Mode:</strong>
+              <input type="text" class="form-control small-input" placeholder="" formControlName="payment_mode" maxlength="50" />
+      }
+            </div>
+            
+    </div>
+    <div class="col-md-4">
+     <div class="d-flex align-items-center">
+      @if(utilityservice.isFilled(OREDER_DETAILS?.payment_status)|| isUpdate){
+              <strong class="label-text">Payment Status:</strong>
+              <select class="form-select small-select" formControlName="payment_status">
+                <option selected disabled value="0">Select Status</option>
+                <option value="1">Paid</option>
+                <option value="2">Pending</option>
+                <option value="3">Partially Paid</option>
+              </select>
+            }
+            </div>
+    </div>
+    @if(this.isUpdate){
+  <div class="col-md-4 header d-flex justify-content-center mt-3">
+    <div class="drop d-flex gap-3">
+      <button class="btn btn-primary btn-sm" (click)="editOrderDetails()">Update Details</button>
+    </div>
+  </div>
+}
+   
+  </div>
+ </form>
+  <hr>
+
+  <div class="row" >
+    <div class="col-md-8">
+      <h5>Order Items</h5>
+      <ul class="list-group">
+        <li class="list-group-items d-flex justify-content-between align-items-center" *ngFor="let productInfo of OREDER_DETAILS?.order_items">
+          <div>
+            <img src="{{productInfo.thumbnail_product_image}}" alt="{{productInfo.product_name}}"> 
+            <img class="flag-img" src="{{productInfo.country_flag}}">
+            <strong>  {{productInfo.product_name}}</strong> ({{productInfo.category_name}}) - Quantity: {{ productInfo.product_quantity }}
+          </div>
+          <span><b>{{productInfo.product_price}}</b></span>
+        </li>
+      </ul>
+      <hr>
+<div class="total-price d-flex justify-content-between">
+      <div class="">
+        <strong>Total Items:</strong> <span><b>{{OREDER_DETAILS?.Sumoflist?.qty }}</b></span>
+      </div>
+      <div class="">
+        <strong>Total Price:</strong> <span><b>${{OREDER_DETAILS?.Sumoflist?.price}}</b></span>
+      </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="add-section">
+      <h5>Shipping Address:</h5>
+      <p>
+        {{ OREDER_DETAILS?.address }}<br>
+        {{ OREDER_DETAILS?.city }} , {{ OREDER_DETAILS?.state }}<br>
+        {{ OREDER_DETAILS?.zip_code}}
+      </p>
+      </div>
+      <div class="add-section mt-3">
+      <h5>Special Instructions:</h5>
+      <p>{{ OREDER_DETAILS?.special_instruction}}</p>
+      </div>
+    </div>
+  </div>
+
+
+<a href="https://wa.me/917977739926" target="_blank" class="btn btn-success position-fixed bottom-0 end-0 m-3 rounded-circle" style="width:50px; height:50px;">
+  <i class="fab fa-whatsapp"></i>
+</a>
+</div>
+<!-- @if(this.isUpdate){
+  <div class="header d-flex justify-content-center mt-3">
+    <div class="drop d-flex gap-3">
+      <button class="btn btn-primary btn-sm" (click)="editOrderDetails()">Update Details</button>
+    </div>
+  </div>
+} -->

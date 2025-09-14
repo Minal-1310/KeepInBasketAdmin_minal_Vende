@@ -1,0 +1,69 @@
+<aside class="admin-sidebar" [class.collapsed]="isCollapsed">
+  <div class="sidebar-content">
+    <div class="sidebar-menu">
+      <div class="sidebar-branding">
+        <div class="d-flex align-items-center">
+          <a class="sidebar-brand" routerLink="/admin/dashboard">
+            <img src="/assets/logo.png" alt="Logo" class="sidebar-logo" />
+          </a>
+        
+        </div>
+
+        <button class="close-sidebar-btn d-lg-none" (click)="toggleSidebar()">
+          <fa-icon [icon]="icons['close']" ></fa-icon>
+        </button>
+      </div>
+
+      <ul class="nav flex-column">
+        @for (item of navItems; track item.title) { @if (item.children &&
+        item.children.length > 0) {
+        <li class="nav-item">
+          <a
+            class="nav-link has-arrow"
+            href="javascript:void(0);"
+            (click)="toggleSubMenu(item)"
+            [class.active]="isSubrouteActive(item.children)"
+          >
+            <fa-icon [icon]="icons[item.icon]"></fa-icon>
+            <span>{{ item.title }}</span>
+            <fa-icon
+              [icon]="icons['chevron']"
+              class="ms-auto submenu-icon"
+              [class.rotated]="item.expanded"
+            ></fa-icon>
+          </a>
+
+          <ul
+            class="nav flex-column submenu"
+            [@expandCollapse]="item.expanded ? 'expanded' : 'collapsed'"
+          >
+            @for (child of item.children; track child.title) {
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                [routerLink]="child.link"
+                routerLinkActive="active-page"
+              >
+                <fa-icon [icon]="icons[child.icon]"></fa-icon>
+                <span>{{ child.title }}</span>
+              </a>
+            </li>
+            }
+          </ul>
+        </li>
+        } @else {
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [routerLink]="item.link"
+            routerLinkActive="active"
+          >
+            <fa-icon [icon]="icons[item.icon]"></fa-icon>
+            <span>{{ item.title }}</span>
+          </a>
+        </li>
+        } }
+      </ul>
+    </div>
+  </div>
+</aside>

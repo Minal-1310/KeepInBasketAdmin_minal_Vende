@@ -1,0 +1,137 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<div class="container py-4">
+    <h5>Dashboard</h5>
+
+    <div class="row text-center mb-4 mt-3">
+     
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h3>{{DASHBOARD_DATA[0]?.total_order}}</h3>
+                <p>Total Orders Today</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h3>${{DASHBOARD_DATA[0]?.total_price}}</h3>
+                <p>Total Revenue Today</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h3>{{DASHBOARD_DATA[0]?.pending_order_count}}</h3>
+                <p>Pending Orders</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+ <div class="card p-3  text-white update-card d-flex align-items-center"   (click)="router.navigate(['/admin/change-price'])"  >
+  <div class="d-flex flex-column align-items-center gap-3">
+    <i class="fas fa-rotate fs-4 fa-4x"></i>
+    <h6 class="mb-0">Update Price</h6>
+  </div>
+</div>
+
+</div>
+    </div>
+    <div class="title">
+     <h6>Todays Order</h6>
+</div>
+<div class="row">
+    <div class="table-container col-9">
+         <div class="d-flex justify-content-end gap-2 align-items-center mb-2">
+      Search:<input type="text"  [(ngModel)]="searchVal" (ngModelChange)="getDashboardData(1,searchVal,false)">
+    </div>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Order ID</th>
+                    <th>Customer Name</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let order of DASHBOARD_DATA[0]?.order_list;let i = index">
+                 <th>{{i+1}}</th> 
+                <td>{{order.order_ref_id}}</td>
+                <td>{{order.customer_name}}</td>
+                <td>{{order.created_at}}</td>
+                  @if(order.order_status == "Delivered"){
+                  <td><span class="badge bg-success text-dark">Delivered</span></td>
+                }
+                @else if(order.order_status == "Pending"){
+                  <td><span class="badge bg-warning text-dark">Pending</span></td>
+                }
+                @else if(order.order_status == "Confirmed"){
+                  <td><span class="badge bg-info text-dark">Confirmed</span></td>
+                }
+                @else if(order.order_status == "Shipped"){
+                  <td><span class="badge bg-primary text-dark">Shipped</span></td>
+                }
+                @else {
+                  <td>--</td>
+                }
+                <td>${{order.total_price}}</td>
+                  <td><button class="btn btn-sm btn-outline-success me-2" (click)="viewOrder(order.order_id.toString())" title="View">
+                      <i class="fa-solid fa-eye"></i>
+                  </button>
+                  </td>
+                </tr>
+            </tbody>
+        </table>
+       <!-- pagination -->
+         <div class="">
+          <div class="t-footer">
+            <div class="foot-left-content">
+              <p>Showing {{from}} to {{to}} of {{ totalItems }} records</p>
+            </div>
+            <div class="foot-right-content">
+              <div class="pagination gap-2">
+                <div class="pagi-dirction2" (click)="changePage('prev')">
+                  <img src="/assets/icons/left-chevron.svg" class="direct-img" [class.disabled]="pageNumber === 1">
+                </div>
+
+                @for(page of visiblePages; track $index){
+                  <div class="page-number" (click)="page !== -1 ? goToPage(page) : null">
+                    @if(page !== -1){
+                      <p [class.active]="page === pageNumber">{{ page }}</p>
+                    }
+                    @else {...}
+                  </div>
+                }          
+
+                <div class="pagi-dirction3" (click)="changePage('next')">
+                  <img src="/assets/icons/right-chevron.svg" class="direct-img" [class.disabled]="pageNumber === totalPages">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- pagination -->
+      </div>
+      
+      
+          <!-- Donut Chart Section -->
+      <div class="summary-section mb-1 mt-4 px-2  col-3">
+        <!-- <h5 class="mb-3 text-center">Order Status Summary</h5> -->
+        <div #chart class="donut-chart mx-auto mb-3" [title]="`Delivered: ${this.DASHBOARD_DATA[0]?.graphCount[0]?.delivery} | Pending: ${this.DASHBOARD_DATA[0]?.graphCount[0]?.pending} | Confirmed: ${this.DASHBOARD_DATA[0]?.graphCount[0]?.confirm}`"></div>
+        <div class="legend">
+          <div class="legend-item delivered">
+            <div class="legend-color"></div>
+            <span>Delivered</span>
+          </div>
+          <div class="legend-item pending">
+            <div class="legend-color"></div>
+            <span>Pending</span>
+          </div>
+          <div class="legend-item confirmed">
+            <div class="legend-color"></div>
+            <span>Confirmed</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+</div>
